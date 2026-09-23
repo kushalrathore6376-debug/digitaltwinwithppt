@@ -40,17 +40,7 @@ const MANAGEMENT = [
     name: "Hardik Abusariya",
     role: "CCU Automation & Data Management",
     photo: "/team/hardik-abusariya.jpeg",
-  },
-  {
-    name: "Saurabh Tripathi",
-    role: "Logistics",
-    photo: "/team/saurabh-tripathi.png",
-  },
-  {
-    name: "Virendra Singh",
-    role: "Financial Operations",
-    photo: "/team/virendra-singh.jpeg",
-  },
+  }
 ];
 
 const ADVISORY = [
