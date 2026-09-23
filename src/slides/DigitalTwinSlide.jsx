@@ -100,6 +100,7 @@ export function DigitalTwinSlide() {
   return (
     <div className="app-layout">
       <div className={`canvas-wrap${split ? " split" : ""}`}>
+        <div className="twin-stage">
         <CanvasErrorBoundary>
           <Canvas
             gl={{
@@ -145,6 +146,7 @@ export function DigitalTwinSlide() {
         {!explainActive && <ResetView />}
         {!explainActive && <TourOverlay />}
         <ExplainOverlay />
+        </div>
         <ControlPanel
           open={panelOpen && !explainActive}
           onClose={closePanel}

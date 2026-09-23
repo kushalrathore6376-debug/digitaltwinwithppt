@@ -2525,7 +2525,7 @@
 
 .trial-video-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.3rem;
   max-width: 90rem;
   margin: 0 auto;
@@ -2533,6 +2533,7 @@
 
 .trial-video-card {
   position: relative;
+  min-width: 0;
   background: var(--card-bg);
   border: 1px solid var(--panel-border);
   border-radius: 16px;
@@ -2561,10 +2562,13 @@
 .trial-video {
   display: block;
   width: 100%;
+  max-width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   background: #0a0a0b;
   border: none;
   outline: none;
+  object-fit: contain;
 }
 
 .trial-video-info {
@@ -2722,6 +2726,10 @@
     max-width: 32rem;
   }
 
+  .trial-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   /* Partnership: keep 3 facts in a row on large tablets; docs stay 2-up */
   .partnership-facts {
     gap: 0.9rem;
@@ -2869,6 +2877,31 @@
 
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Portrait product shots were height-locked inside a wide 4/3 frame,
+     so on a phone they sat as a narrow strip. Match the frame to the
+     photo and let the image fill it. */
+  .product-photo {
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    max-width: 20rem;
+    margin-inline: auto;
+    padding: 0;
+    position: relative;
+  }
+
+  .product-photo img,
+  .product-photo svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    padding: 0.4rem;
+    box-sizing: border-box;
   }
 
   .pillar-grid {
@@ -3037,6 +3070,12 @@
 }
 
 @media (max-width: 767px) {
+  .trial-video-grid {
+    grid-template-columns: 1fr;
+    max-width: 32rem;
+    gap: 1rem;
+  }
+
   .intro-sdg {
     text-align: center;
   }
@@ -3125,6 +3164,10 @@
   .team-grid-management,
   .team-grid-advisory {
     grid-template-columns: 1fr;
+  }
+
+  .product-photo {
+    max-width: none;
   }
 
   .ps-card-metrics {
