@@ -1,13 +1,35 @@
 const HIGHLIGHTS = [
   { value: "99%", label: "CO₂ absorption efficiency — Trial 1" },
-  { value: "3", label: "Validation trials performed at NCCBM" },
+  { value: "4", label: "Validation trials completed" },
   { value: "8.5 hrs", label: "Continuous operation, Trial 1" },
   { value: "40 L", label: "Solvent charge, Trial 3 — 2× Trials 1 & 2" },
+];
+
+const TRIAL_VIDEOS = [
+  {
+    trial: "Trial 1",
+    title: "Sun Pharmaceutical",
+    src: "/trials/trial-1.MP4",
+    poster: "/trials/trial-1.jpg",
+  },
+  {
+    trial: "Trial 2",
+    title: "NCCBM — Rajasthan Government dignitaries",
+    src: "/trials/trial-2.MP4",
+    poster: "/trials/trial-2.jpg",
+  },
+  {
+    trial: "Trial 3",
+    title: "NTPC Dadri",
+    src: "/trials/trial-3.MP4",
+    poster: "/trials/trial-3.jpg",
+  },
 ];
 
 const TRIALS = [
   {
     no: "Trial 1",
+    title: "Sun Pharmaceutical",
     status: "Completed",
     statusClass: "done",
     meta: [
@@ -29,6 +51,7 @@ const TRIALS = [
   },
   {
     no: "Trial 2",
+    title: "NCCBM — Rajasthan Government dignitaries",
     status: "Completed",
     statusClass: "done",
     meta: [
@@ -49,12 +72,13 @@ const TRIALS = [
   },
   {
     no: "Trial 3",
-    status: "Ongoing",
-    statusClass: "live",
+    title: "NTPC Dadri",
+    status: "Completed",
+    statusClass: "done",
     meta: [
       { label: "Solvent used", value: "40 L" },
       { label: "CO₂ sources", value: "CO₂ cylinder (~99%) — same parameters" },
-      { label: "Duration", value: "Extended continuous run, not yet complete" },
+      { label: "Duration", value: "Extended continuous run" },
     ],
     columns: ["Reading No.", "Time", "CO₂ Inlet (%)", "CO₂ Outlet (%)"],
     rows: [
@@ -65,7 +89,7 @@ const TRIALS = [
       ["5", "4:00 PM", "99.38%", "0.01%"],
     ],
     summary:
-      "40 litres of solvent — double the volume of Trials 1 and 2 — with all other parameters unchanged. This is a continuous, extended-duration run that is currently ongoing.",
+      "40 litres of solvent — double the volume of Trials 1 and 2 — with all other parameters unchanged. Extended continuous run validated at NTPC Dadri.",
   },
 ];
 
@@ -78,6 +102,10 @@ function TrialCard({ trial }) {
           {trial.status}
         </span>
       </div>
+
+      {trial.title && (
+        <h3 className="trial-card-subtitle">{trial.title}</h3>
+      )}
 
       <dl className="trial-meta">
         {trial.meta.map((m) => (
@@ -116,6 +144,37 @@ function TrialCard({ trial }) {
   );
 }
 
+function TrialNoteCard() {
+  return (
+    <article className="trial-card trial-note-card">
+      <div className="trial-card-head" style={{ justifyContent: "flex-end" }}>
+        <span className="trial-status trial-status-live">Ongoing</span>
+      </div>
+      <div className="trial-note-content">
+        <p>Continuous trials ongoing at NCCBM premises</p>
+      </div>
+    </article>
+  );
+}
+
+function TrialVideoCard({ video }) {
+  return (
+    <article className="trial-video-card">
+      <video
+        className="trial-video"
+        controls
+        preload="metadata"
+        poster={video.poster}
+        src={video.src}
+      />
+      <div className="trial-video-info">
+        <span className="trial-video-trial">{video.trial}</span>
+        <h3 className="trial-video-title">{video.title}</h3>
+      </div>
+    </article>
+  );
+}
+
 export function OurTrialsSlide() {
   return (
     <div className="slide trials-slide">
@@ -128,9 +187,9 @@ export function OurTrialsSlide() {
           <p className="slide-eyebrow">07 / Our Trials</p>
           <h1 className="slide-title">CO₂ absorption validation trials</h1>
           <p className="slide-subtitle">
-            In July &amp; August, three validation trials were performed at
-            NCCBM — of which the third is still ongoing. Every trial measured
-            CO₂ inlet vs. outlet across gasifier and cylinder sources.
+            Four validation trials completed across Sun Pharma, NCCBM (with
+            Rajasthan Government dignitaries), and NTPC Dadri — with continuous
+            trials ongoing at NCCBM premises.
           </p>
         </header>
 
@@ -146,6 +205,14 @@ export function OurTrialsSlide() {
         <div className="trial-grid">
           {TRIALS.map((t) => (
             <TrialCard trial={t} key={t.no} />
+          ))}
+          <TrialNoteCard />
+        </div>
+
+        <h2 className="section-heading">Trial footage</h2>
+        <div className="trial-video-grid">
+          {TRIAL_VIDEOS.map((v) => (
+            <TrialVideoCard video={v} key={v.trial} />
           ))}
         </div>
       </div>

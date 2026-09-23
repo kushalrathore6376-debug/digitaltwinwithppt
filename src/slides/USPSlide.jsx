@@ -39,7 +39,7 @@ const OUTPUTS = [
     desc: "Graphite upgraded into rGO, CNTs, graphene oxide & coatings \u2014 the same ton of carbon monetized more than once.",
   },
   {
-    color: "#6E675E",
+    color: "#C8932E",
     title: "Carbon Credits",
     badge: "BONUS",
     desc: "9 credits per ton graphite.",
@@ -95,7 +95,7 @@ export function USPSlide() {
 
         <div className="usp-outputs">
           {OUTPUTS.map((o) => (
-            <div className="usp-output-card" key={o.title} style={{ "--card-accent": o.color }}>
+            <div className={`usp-output-card${o.badge === "BONUS" ? " is-bonus" : ""}`} key={o.title} style={{ "--card-accent": o.color }}>
               <div className="usp-output-accent" aria-hidden="true" />
               <span className="usp-output-badge">{o.badge}</span>
               <h4 className="usp-output-title">{o.title}</h4>

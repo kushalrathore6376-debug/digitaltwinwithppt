@@ -38,7 +38,7 @@ const OUTPUTS = [
     desc: "Graphite upgraded into rGO, CNTs, graphene oxide & coatings \u2014 the same ton of carbon monetized more than once.",
   },
   {
-    color: "#6E675E",
+    color: "#C8932E",
     title: "Carbon Credits",
     badge: "BONUS",
     desc: "9 credits per ton graphite.",
@@ -173,7 +173,7 @@ export function ProductsSlide() {
         <div className="usp-outputs">
           {OUTPUTS.map((o) => (
             <div
-              className="usp-output-card"
+              className={`usp-output-card${o.badge === "BONUS" ? " is-bonus" : ""}`}
               key={o.title}
               style={{ "--card-accent": o.color }}
             >

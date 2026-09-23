@@ -1,13 +1,13 @@
 const LEADERSHIP = [
   {
     name: "Deependra Singh Shekhawat",
-    role: "CEO",
+    role: "Founder & Chief Executive Officer",
     bio: "Extensive experience in corporate finance and global trade operations.",
     photo: "/team/deependra-singh-shekhawat.jpeg",
   },
   {
     name: "Reetam Chaudhury",
-    role: "CTO",
+    role: "Chief Technology Officer",
     bio: "Materials science and sustainability expert leading technical innovation.",
     photo: "/team/reetam-chaudhury.jpeg",
   },
@@ -32,15 +32,26 @@ const MANAGEMENT = [
     photo: "/team/kushal-singh-rathore.jpeg",
   },
   {
-    name: "Kirti Raj Singh Shekhawat",
-    role: "Company Finances & Growth",
-    photo: "/team/kirti-raj-singh-shekhawat.jpeg",
-  },
-  {
     name: "Hardik Abusariya",
     role: "CCU Automation & Data Management",
     photo: "/team/hardik-abusariya.jpeg",
+  },
+
+  {
+    name: "Kirti Raj Singh Shekhawat",
+    role: "Company Finances & Growth",
+    photo: "/team/kirti-raj-singh-shekhawat.jpeg",
   }
+  // {
+  //   name: "Saurabh Tripathi",
+  //   role: "Logistics",
+  //   photo: "/team/saurabh-tripathi.jpeg",
+  // },
+  // {
+  //   name: "Virendra Singh",
+  //   role: "Financial Operations",
+  //   photo: "/team/virendra-singh.jpeg",
+  // },
 ];
 
 const ADVISORY = [
@@ -84,8 +95,8 @@ export function TeamSlide() {
           <p className="slide-eyebrow">08 / Team</p>
           <h1 className="slide-title">The people behind TraceXero</h1>
           <p className="slide-subtitle">
-            Combined experience of 50+ years across finance, materials
-            science, industrial engineering and climate policy.
+            Combined experience of 50+ years across finance, materials science,
+            industrial engineering and climate policy.
           </p>
         </header>
 

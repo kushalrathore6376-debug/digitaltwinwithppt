@@ -206,7 +206,7 @@ export default function Presentation() {
             className="presentation-slot"
             style={{ width: `${100 / count}%` }}
           >
-            <IntroSlide onExplore={() => goTo(2)} />
+            <IntroSlide onExplore={() => goTo(3)} />
           </div>
           <div
             className="presentation-slot"
