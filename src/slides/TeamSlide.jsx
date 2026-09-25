@@ -31,6 +31,11 @@ const MANAGEMENT = [
     role: "CCU Development",
     photo: "/team/kushal-singh-rathore.jpeg",
   },
+  ,
+  {name:"Dr. Supriya Tamta",
+    role:"Head of Products",
+    photo: "/team/supriya.jpeg",
+  },
   {
     name: "Hardik Abusariya",
     role: "CCU Automation & Data Management",
