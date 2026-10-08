@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./presentation.css";
 import { IntroSlide } from "./slides/IntroSlide.jsx";
 import { TheProblemSlide } from "./slides/TheProblemSlide.jsx";
@@ -23,8 +23,8 @@ const SLIDES = [
 ];
 
 // On phones, show the previous step, the current one, and the next —
-// a three-chip window that slides as you move, so the strip never
-// overflows or needs a scrollbar.
+// a three-chip window that slides as you move. The full list lives behind
+// the page-count button, so any slide can still be opened directly.
 const MOBILE_NAV_WINDOW = 3;
 
 function useIsMobileNav() {
@@ -44,8 +44,6 @@ function visibleNavIndices(index, count, windowSize) {
   if (windowSize >= count) {
     return Array.from({ length: count }, (_, i) => i);
   }
-  // Center on the current slide when possible: prev | current | next.
-  // Near the ends the window clamps so it still fills three chips.
   const half = Math.floor(windowSize / 2);
   let start = index - half;
   if (start < 0) start = 0;
@@ -63,6 +61,8 @@ export default function Presentation() {
   const [index, setIndex] = useState(0);
   const count = SLIDES.length;
   const mobileNav = useIsMobileNav();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
 
   const goTo = useCallback(
     (next) =>
@@ -89,6 +89,22 @@ export default function Presentation() {
         : Array.from({ length: count }, (_, i) => i),
     [mobileNav, index, count],
   );
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onPointer = (e) => {
+      if (!menuRef.current?.contains(e.target)) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -178,9 +194,45 @@ export default function Presentation() {
           >
             ‹
           </button>
-          <span className="nav-count">
-            {index + 1} / {count}
-          </span>
+          {mobileNav ? (
+            <div className="nav-jump" ref={menuRef}>
+              <button
+                type="button"
+                className={`nav-count${menuOpen ? " open" : ""}`}
+                aria-expanded={menuOpen}
+                aria-haspopup="listbox"
+                aria-label="Choose a slide"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {index + 1} / {count}
+              </button>
+              {menuOpen ? (
+                <ol className="nav-jump-list" role="listbox" aria-label="Slides">
+                  {SLIDES.map((s, i) => (
+                    <li key={s.id}>
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={i === index}
+                        className={i === index ? "current" : ""}
+                        onClick={() => {
+                          setMenuOpen(false);
+                          goTo(i);
+                        }}
+                      >
+                        <span>{String(i + 1).padStart(2, "0")}</span>
+                        {s.label}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </div>
+          ) : (
+            <span className="nav-count">
+              {index + 1} / {count}
+            </span>
+          )}
           <button
             type="button"
             className="nav-arrow"
