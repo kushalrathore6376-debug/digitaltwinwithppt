@@ -36,11 +36,7 @@ const MANAGEMENT = [
     role:"Head of Products",
     photo: "/team/supriya.jpeg",
   },
-  {
-    name: "Hardik Abusariya",
-    role: "CCU Automation & Data Management",
-    photo: "/team/hardik-abusariya.jpeg",
-  },
+ 
 
   {
     name: "Kirti Raj Singh Shekhawat",
