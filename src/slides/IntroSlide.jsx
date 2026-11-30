@@ -69,7 +69,7 @@ export function IntroSlide({ onExplore }) {
             Explore the digital twin <span aria-hidden="true">→</span>
           </button>
           <span className="intro-locations">
-            Jaipur · Gurgaon · Faridabad · Kolkata
+            Jaipur · Noida · Faridabad · Kolkata · Gurgaon
           </span>
         </div>
 

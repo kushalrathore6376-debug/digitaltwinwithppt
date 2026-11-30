@@ -100,6 +100,37 @@ const PRODUCTS = [
   },
 ];
 
+const GRAPHENE_SUBS = [
+  {
+    name: "GR/GO dispersions",
+    image: "/graphene/gr-go-dispersions.jpg",
+    alt: "Vial of a dark graphene liquid dispersion",
+    body: "Graphene-based liquid dispersions designed to improve conductivity, mechanical strength and performance across industrial coatings, composites and advanced materials.",
+    tags: ["Industrial Coatings", "Electronics", "Composites", "Energy Storage"],
+  },
+  {
+    name: "Concrete admixture",
+    image: "/graphene/concrete-admixture.jpg",
+    alt: "Concrete sample beside a graphene additive",
+    body: "Advanced graphene-based additives engineered to enhance concrete strength, durability and resistance to environmental degradation while supporting more efficient construction materials.",
+    tags: ["Infrastructure", "Roads & Bridges", "High-Strength Concrete", "Precast Structures"],
+  },
+  {
+    name: "Nano powder",
+    image: "/graphene/nano-powder.jpg",
+    alt: "Fine black graphene nanopowder",
+    body: "High-performance graphene-based nanopowders developed for integration into advanced materials, polymers, batteries and industrial manufacturing processes.",
+    tags: ["Batteries", "Polymers", "Thermal Management", "Composites"],
+  },
+  {
+    name: "Car coating",
+    image: "/graphene/car-coating.jpg",
+    alt: "Water beading on a coated automotive panel",
+    body: "Innovative graphene-based protective coatings designed to enhance automotive surface durability, water repellency, gloss and resistance to environmental contaminants.",
+    tags: ["Paint Protection", "Car Detailing", "Surface Protection", "Automotive Care"],
+  },
+];
+
 const FINANCE_STATS = [
   {
     value: "\u20B93.5 Cr",
@@ -214,6 +245,33 @@ export function ProductsSlide() {
             </article>
           ))}
         </div>
+
+        <section className="graphene-subs" aria-label="Sub products of Graphene">
+          <h2 className="section-heading">Sub products of Graphene</h2>
+          <p className="graphene-subs-lede">
+            Downstream material categories for carbon-derived graphene —
+            potential value-added uses, not a released commercial catalogue.
+          </p>
+          <div className="graphene-sub-grid">
+            {GRAPHENE_SUBS.map((item) => (
+              <article className="graphene-sub-card" key={item.name}>
+                <div className="graphene-sub-visual">
+                  <img src={item.image} alt={item.alt} />
+                </div>
+                <h3>{item.name}</h3>
+                <p>{item.body}</p>
+                <div className="graphene-sub-apps">
+                  <p className="product-applications-heading">Applications</p>
+                  <ul className="product-tags">
+                    {item.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
         {/* finances */}
         {/* <h2 className="section-heading">Finances</h2>
