@@ -248,10 +248,7 @@ export function ProductsSlide() {
 
         <section className="graphene-subs" aria-label="Sub products of Graphene">
           <h2 className="section-heading">Sub products of Graphene</h2>
-          <p className="graphene-subs-lede">
-            Downstream material categories for carbon-derived graphene —
-            potential value-added uses, not a released commercial catalogue.
-          </p>
+         
           <div className="graphene-sub-grid">
             {GRAPHENE_SUBS.map((item) => (
               <article className="graphene-sub-card" key={item.name}>
