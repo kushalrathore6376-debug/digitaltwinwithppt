@@ -12,15 +12,31 @@ import { FullscreenButton } from "./ui/FullscreenButton.jsx";
 import { useSimStore } from "./store.js";
 
 const SLIDES = [
-  { id: "intro", label: "Intro" },
-  { id: "problem", label: "The Problem" },
-  { id: "usp-products", label: "USPs & Products" },
-  { id: "twin", label: "Digital twin" },
-  { id: "scaleup", label: "Scale-up" },
-  { id: "partnership", label: "Partnership" },
-  { id: "our-trials", label: "Our Trials" },
-  { id: "team", label: "Team" },
+  { id: "intro", label: "Intro", path: null },
+  { id: "problem", label: "The Problem", path: "the-problem" },
+  { id: "usp-products", label: "USPs & Products", path: "usps-products" },
+  { id: "twin", label: "Digital twin", path: "digital-twin" },
+  { id: "scaleup", label: "Scale-up", path: "scale-up" },
+  { id: "partnership", label: "Partnership", path: "partnership" },
+  { id: "our-trials", label: "Our Trials", path: "our-trials" },
+  { id: "team", label: "Team", path: "team" },
 ];
+
+function normalizePath(pathname) {
+  const stripped = pathname.replace(/\/+$/, "");
+  return stripped === "" ? "/" : stripped;
+}
+
+function pathForSlide(index) {
+  const path = SLIDES[index]?.path;
+  return path ? `/${path}` : "/";
+}
+
+function slideIndexFromPath(pathname) {
+  const segment = normalizePath(pathname).split("/").filter(Boolean).pop()?.toLowerCase();
+  if (!segment) return 0;
+  return SLIDES.findIndex((slide) => slide.path === segment);
+}
 
 // On phones, show the previous step, the current one, and the next —
 // a three-chip window that slides as you move. The full list lives behind
@@ -58,7 +74,11 @@ function visibleNavIndices(index, count, windowSize) {
 // alone because slide 2 needs them for OrbitControls (zoom and one-finger
 // orbit).
 export default function Presentation() {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => {
+    if (typeof window === "undefined") return 0;
+    const found = slideIndexFromPath(window.location.pathname);
+    return found < 0 ? 0 : found;
+  });
   const count = SLIDES.length;
   const mobileNav = useIsMobileNav();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -68,19 +88,46 @@ export default function Presentation() {
     (next) =>
       setIndex((current) => {
         const clamped = Math.min(count - 1, Math.max(0, next));
-        if (clamped === current) return current;
-        // The digital twin's <Canvas> sizes itself off a ResizeObserver on
-        // its parent. That observer is supposed to fire the moment the
-        // parent has a real size, but browsers can drop or throttle that
-        // first notification — a backgrounded tab, or just an unlucky race
-        // with the slide's own CSS transition. Nudging a window resize once
-        // the slide has settled forces a fresh measurement no matter which
-        // of those caused it to be missed.
-        window.setTimeout(() => window.dispatchEvent(new Event("resize")), 700);
-        return clamped;
+        return clamped === current ? current : clamped;
       }),
     [count],
   );
+
+  // Keep the address bar in step with the open slide so a link can be
+  // shared. Intro stays on "/" — it has no route. Every later slide writes
+  // its own path. Back and forward follow the same paths.
+  useEffect(() => {
+    const nextPath = pathForSlide(index);
+    const currentPath = normalizePath(window.location.pathname);
+    if (currentPath !== nextPath) {
+      const currentIndex = slideIndexFromPath(window.location.pathname);
+      const alreadyHere = currentIndex === index || (currentIndex < 0 && index === 0);
+      const update = alreadyHere ? "replaceState" : "pushState";
+      window.history[update]({ slide: index }, "", nextPath);
+    }
+    // The digital twin's <Canvas> sizes itself off a ResizeObserver on
+    // its parent. That observer is supposed to fire the moment the
+    // parent has a real size, but browsers can drop or throttle that
+    // first notification — a backgrounded tab, or just an unlucky race
+    // with the slide's own CSS transition. Nudging a window resize once
+    // the slide has settled forces a fresh measurement no matter which
+    // of those caused it to be missed. This also covers browser back /
+    // forward, which change the slide without going through a click.
+    const timer = window.setTimeout(
+      () => window.dispatchEvent(new Event("resize")),
+      700,
+    );
+    return () => window.clearTimeout(timer);
+  }, [index]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const found = slideIndexFromPath(window.location.pathname);
+      setIndex(found < 0 ? 0 : found);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   const navIndices = useMemo(
     () =>
