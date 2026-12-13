@@ -79,23 +79,22 @@ function LinkedInIcon() {
 function TeamCard({ person }) {
   return (
     <article className="team-card">
-      <div className="team-photo-wrap">
-        <img className="team-photo" src={person.photo} alt={person.name} />
-        {person.linkedin ? (
-          <a
-            className="team-linkedin"
-            href={person.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${person.name} on LinkedIn`}
-          >
-            <LinkedInIcon />
-          </a>
-        ) : null}
-      </div>
+      <img className="team-photo" src={person.photo} alt={person.name} />
       <h4>{person.name}</h4>
       <p className="team-role">{person.role}</p>
       {person.bio ? <p className="team-bio">{person.bio}</p> : null}
+      {person.linkedin ? (
+        <a
+          className="team-linkedin"
+          href={person.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${person.name} on LinkedIn`}
+        >
+          <LinkedInIcon />
+          <span>LinkedIn</span>
+        </a>
+      ) : null}
     </article>
   );
 }
