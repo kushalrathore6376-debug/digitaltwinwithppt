@@ -29,6 +29,8 @@ const LEADERSHIP = [
   },
 ];
 
+
+
 const MANAGEMENT = [
   {
     name: "Kushal Singh Rathore",
